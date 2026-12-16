@@ -4,9 +4,7 @@ Production-oriented [Model Context Protocol](https://modelcontextprotocol.io/) s
 
 Built with the official Python `mcp` SDK, stdlib `ast`, and `pathspec` for `.gitignore`-aware scans.
 
-## Why
-
-Agents burn context on repetitive file reads. This server returns **structured, token-budgeted** views: dependency graphs, reference traces, and signature-only interfaces.
+## Architecture
 
 ```mermaid
 flowchart LR
@@ -20,6 +18,16 @@ flowchart LR
   T2 --> Blast[Callers / imports / files]
   T3 --> API[Signatures + docstrings]
 ```
+
+![architect-mcp CLI workflow](assets/demo.gif)
+
+| `architect-mcp inspect` (fixture repo) | `architect-mcp blast User` |
+| --- | --- |
+| ![CLI inspect output](assets/cli-inspect.svg) | ![Blast radius output](assets/blast-radius.svg) |
+
+## Why
+
+Agents burn context on repetitive file reads. This server returns **structured, token-budgeted** views: dependency graphs, reference traces, and signature-only interfaces.
 
 ## Tools
 
