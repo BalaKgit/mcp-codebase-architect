@@ -21,6 +21,14 @@ def test_build_repo_graph_has_edges():
     assert any("app" in e[0] for e in graph.edges)
 
 
+def test_build_repo_graph_records_syntax_errors(tmp_path):
+    (tmp_path / "ok.py").write_text("x = 1\n", encoding="utf-8")
+    (tmp_path / "bad.py").write_text("def (\n", encoding="utf-8")
+    graph = build_repo_graph(tmp_path)
+    assert len(graph.parse_errors) == 1
+    assert graph.parse_errors[0].startswith("bad.py:")
+
+
 def test_blast_radius_finds_user_references():
     text = find_symbol_blast_radius("User", str(FIXTURE_ROOT))
     assert "Blast radius" in text
