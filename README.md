@@ -35,7 +35,7 @@ Agents burn context on repetitive file reads. This server returns **structured, 
 |------|---------|
 | `map_repo_architecture(root_path)` | Module graph, Mermaid diagram, token-capped summary |
 | `find_symbol_blast_radius(symbol_name, root_path)` | Definitions, importers, references, affected files |
-| `extract_public_interfaces(file_path)` | Classes, methods, functions — no bodies |
+| `extract_public_interfaces(file_path)` | Classes, methods, functions — no bodies (unreadable or invalid files return `# read error:` / `# parse error:` lines instead of raising) |
 
 Python is fully supported via `ast`; other languages can be added later (e.g. tree-sitter).
 

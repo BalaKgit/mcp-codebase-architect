@@ -254,7 +254,10 @@ def extract_public_interfaces_from_source(source: str, file_label: str = "<modul
 
 
 def extract_public_interfaces(file_path: Path) -> str:
-    source = file_path.read_text(encoding="utf-8")
+    try:
+        source = file_path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as exc:
+        return f"# read error: {exc}\n"
     return extract_public_interfaces_from_source(source, str(file_path))
 
 
